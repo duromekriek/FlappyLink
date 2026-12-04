@@ -11,10 +11,13 @@ public class PillarMoveScript : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
        transform.position += Vector3.left * (moveSpeed * Time.deltaTime);
-       
-       
+
+       if (transform.position.x < -10f)
+       {
+           Destroy(gameObject);
+       }
     }
 }

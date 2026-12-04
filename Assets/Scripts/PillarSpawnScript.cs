@@ -1,11 +1,13 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
+
 
 public class PillarSpawnScript : MonoBehaviour
 {
-    private float waitTime = 2.0f;
-    private float timer = 0.0f;
-    private float visualTime = 0.0f;
-    private float scrollBar = 1.0f;
+    private float timer = 2.0f;
+    [SerializeField] private GameObject pillar;
+    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,20 +15,21 @@ public class PillarSpawnScript : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void SpawnPillar()
     {
-        timer += Time.deltaTime;
-
-        // Check if we have reached beyond 2 seconds.
-        // Subtracting two is more accurate over time than resetting to zero.
-        if (timer > waitTime)
-        {
-            visualTime = timer;
-
-            // Remove the recorded 2 seconds.
-            timer = timer - waitTime;
-            Time.timeScale = scrollBar;
-        }
+        Instantiate(pillar, new Vector3(10f , Random.Range(-2.8f, 2.8f) , 0f), Quaternion.identity);
+    }
+    
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        timer -= Time.deltaTime;
+        
+            if (timer <= 0f )
+            {
+                timer = 2f;
+                SpawnPillar();
+                Debug.Log($"{timer} is good");
+            }
     }
 }
